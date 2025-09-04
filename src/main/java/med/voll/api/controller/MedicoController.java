@@ -1,5 +1,7 @@
 package med.voll.api.controller;
 
+import jakarta.transaction.Transactional;
+import jakarta.validation.Valid;
 import med.voll.api.medico.Medico;
 import med.voll.api.medico.MedicoDTO;
 import med.voll.api.medico.MedicoRepository;
@@ -17,7 +19,8 @@ public class MedicoController {
     private MedicoRepository repository;
 
     @PostMapping
-    public void cadastrar(@RequestBody MedicoDTO dados) {
+    @Transactional
+    public void cadastrar(@RequestBody @Valid MedicoDTO dados) {
         repository.save(new Medico(dados));
     }
 }
